@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAD × Fintech — Recrutement de talent tech pour l'écosystème fintech français</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===========================
+   TOKENS
+=========================== */
+:root {
+  --navy:   #0B2129;
+  --white:  #FFFFFF;
+  --red:    #FF4545;
+  --gray-bg:#F3F6F7;
+  --gray-border: #D8E2E5;
+  --gray-mid: #8A9FA5;
+  --navy-dim: #1A3442;
+  --navy-card:#0F2D3A;
+}
+
+/* ===========================
+   RESET & BASE
+=========================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--white);
+  color: var(--navy);
+  overflow-x: hidden;
+  font-size: 16px;
+  line-height: 1.6;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+/* ===========================
+   TYPOGRAPHY
+=========================== */
+.display {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* ===========================
+   LAYOUT
+=========================== */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+section { padding: 100px 0; }
+
+/* ===========================
+   NAV
+=========================== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(11, 33, 41, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--white);
+  letter-spacing: -0.02em;
+}
+.nav-logo span { color: var(--red); }
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.6);
+  transition: color .15s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-cta {
+  background: var(--red);
+  color: var(--white) !important;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: opacity .15s;
+}
+.nav-cta:hover { opacity: .85; }
+
+/* ===========================
+   HERO
+=========================== */
+.hero {
+  background: var(--navy);
+  padding: 160px 0 100px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -200px; right: -200px;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(255,69,69,0.12) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -100px; left: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(255,69,69,0.06) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,69,69,0.12);
+  border: 1px solid rgba(255,69,69,0.25);
+  border-radius: 999px;
+  padding: 6px 14px;
+  margin-bottom: 28px;
+}
+.hero-eyebrow .dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; }
+  50% { opacity: .4; }
+}
+.hero-eyebrow span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--red);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.05em;
+}
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(40px, 5.5vw, 72px);
+  letter-spacing: -0.03em;
+  line-height: 1.0;
+  color: var(--white);
+  margin-bottom: 24px;
+  max-width: 820px;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--red);
+}
+.hero-sub {
+  font-size: 18px;
+  color: rgba(255,255,255,0.55);
+  max-width: 580px;
+  margin-bottom: 44px;
+  line-height: 1.65;
+}
+.hero-cta-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.btn-primary {
+  background: var(--red);
+  color: var(--white);
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: opacity .15s;
+  display: inline-block;
+}
+.btn-primary:hover { opacity: .88; }
+.btn-ghost {
+  color: rgba(255,255,255,0.55);
+  font-size: 14px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color .15s;
+}
+.btn-ghost:hover { color: var(--white); }
+.hero-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-top: 72px;
+}
+.hero-kpi {
+  background: rgba(255,255,255,0.03);
+  padding: 28px 24px;
+  text-align: center;
+}
+.hero-kpi-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.hero-kpi-val span { color: var(--red); }
+.hero-kpi-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.4;
+}
+
+/* ===========================
+   SECTION HEADERS
+=========================== */
+.section-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 14px;
+}
+.section-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(28px, 3.5vw, 44px);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  margin-bottom: 16px;
+  color: var(--navy);
+}
+.section-sub {
+  font-size: 17px;
+  color: var(--gray-mid);
+  max-width: 560px;
+  line-height: 1.65;
+  margin-bottom: 56px;
+}
+
+/* ===========================
+   MARCHÉ : ÉTAT DES LIEUX
+=========================== */
+.market { background: var(--white); }
+.market-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--gray-border);
+  border: 1px solid var(--gray-border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.market-card {
+  background: var(--white);
+  padding: 32px 28px;
+}
+.market-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 38px;
+  font-weight: 500;
+  color: var(--navy);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.market-num .accent { color: var(--red); }
+.market-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.market-desc {
+  font-size: 13px;
+  color: var(--gray-mid);
+  line-height: 1.55;
+}
+.market-trend-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+.trend-pill {
+  background: var(--gray-bg);
+  border: 1px solid var(--gray-border);
+  border-radius: 12px;
+  padding: 20px 22px;
+}
+.trend-pill-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 5px;
+}
+.trend-pill-body {
+  font-size: 13px;
+  color: var(--gray-mid);
+  line-height: 1.5;
+}
+
+/* ===========================
+   PROBLÈMES
+=========================== */
+.problems { background: var(--navy); }
+.problems .section-title,
+.problems .section-eyebrow { color: var(--white); }
+.problems .section-eyebrow { color: var(--red); }
+.problems .section-sub { color: rgba(255,255,255,0.45); }
+.problems-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.problem-card {
+  background: var(--navy-card);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 14px;
+  padding: 28px 24px;
+  position: relative;
+  overflow: hidden;
+}
+.problem-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--red);
+  opacity: 0;
+  transition: opacity .2s;
+}
+.problem-card:hover::before { opacity: 1; }
+.problem-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--red);
+  margin-bottom: 14px;
+  letter-spacing: 0.08em;
+}
+.problem-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+.problem-body {
+  font-size: 13px;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.6;
+}
+
+/* ===========================
+   TENDANCES
+=========================== */
+.trends { background: var(--gray-bg); }
+.trends-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 1px solid var(--gray-border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.trend-item {
+  background: var(--white);
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  align-items: start;
+  gap: 24px;
+  padding: 28px 32px;
+  transition: background .15s;
+  cursor: default;
+}
+.trend-item:hover { background: #F9FBFB; }
+.trend-year {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--red);
+  padding-top: 2px;
+  font-weight: 500;
+}
+.trend-content-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 5px;
+}
+.trend-content-body {
+  font-size: 13px;
+  color: var(--gray-mid);
+  line-height: 1.6;
+  max-width: 640px;
+}
+.trend-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  align-self: flex-start;
+}
+.badge-hot { background: #FCEBEB; color: #791F1F; }
+.badge-new { background: #E1F5EE; color: #085041; }
+.badge-watch { background: #FAEEDA; color: #633806; }
+.badge-reg { background: #E6F1FB; color: #0C447C; }
+
+/* ===========================
+   PROPOSITION DE VALEUR MAD
+=========================== */
+.value { background: var(--white); }
+.value-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.value-card {
+  border: 1px solid var(--gray-border);
+  border-radius: 14px;
+  padding: 30px 28px;
+  position: relative;
+}
+.value-card.featured {
+  background: var(--navy);
+  border-color: var(--navy);
+  grid-column: 1 / -1;
+}
+.value-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: var(--gray-bg);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+.value-card.featured .value-icon {
+  background: rgba(255,69,69,0.12);
+}
+.value-card-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.value-card.featured .value-card-title { color: var(--white); }
+.value-card-body {
+  font-size: 13px;
+  color: var(--gray-mid);
+  line-height: 1.6;
+}
+.value-card.featured .value-card-body { color: rgba(255,255,255,0.5); }
+.value-card-quote {
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: var(--gray-bg);
+  border-left: 3px solid var(--red);
+  border-radius: 8px;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--navy);
+  line-height: 1.55;
+}
+.value-card.featured .value-card-quote {
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.75);
+}
+
+/* ===========================
+   CABINET
+=========================== */
+.cabinet { background: var(--navy); }
+.cabinet .section-title,
+.cabinet .section-eyebrow { color: var(--white); }
+.cabinet .section-eyebrow { color: var(--red); }
+.cabinet .section-sub { color: rgba(255,255,255,0.45); }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 56px;
+}
+.service-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: 22px 20px;
+  transition: background .15s;
+}
+.service-card:hover { background: rgba(255,255,255,0.07); }
+.service-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+.service-name .red { color: var(--red); }
+.service-desc {
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.55;
+}
+.cabinet-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.ckpi {
+  text-align: center;
+  padding: 28px 16px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 14px;
+}
+.ckpi-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 30px;
+  font-weight: 500;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.ckpi-val .red { color: var(--red); }
+.ckpi-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+  line-height: 1.4;
+}
+
+/* ===========================
+   CTA FINAL
+=========================== */
+.cta-section {
+  background: var(--red);
+  padding: 80px 0;
+  text-align: center;
+}
+.cta-section h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(28px, 3.5vw, 48px);
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.025em;
+  margin-bottom: 14px;
+}
+.cta-section p {
+  color: rgba(255,255,255,0.7);
+  font-size: 17px;
+  margin-bottom: 36px;
+}
+.btn-white {
+  background: var(--white);
+  color: var(--red);
+  padding: 14px 32px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  display: inline-block;
+  transition: opacity .15s;
+}
+.btn-white:hover { opacity: .9; }
+
+/* ===========================
+   FOOTER
+=========================== */
+footer {
+  background: #071519;
+  padding: 36px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer-logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--white);
+}
+.footer-logo span { color: var(--red); }
+.footer-copy {
+  font-size: 12px;
+  color: rgba(255,255,255,0.25);
+}
+
+/* ===========================
+   ACTORS FOCUS
+=========================== */
+.actors-focus {
+  margin-top: 48px;
+}
+.actors-focus-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gray-mid);
+  border-bottom: 1px solid var(--gray-border);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+.actors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+@media (max-width: 900px) {
+  .actors-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .actors-grid { grid-template-columns: 1fr; }
+}
+.actor-card {
+  background: var(--white);
+  border: 1px solid var(--gray-border);
+  border-radius: 16px;
+  padding: 20px 20px 16px;
+}
+.actor-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 3px;
+}
+.actor-seg {
+  font-size: 13px;
+  color: var(--gray-mid);
+  margin-bottom: 14px;
+}
+.actor-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.atag {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.atag-blue   { background: #E6F1FB; color: #0C447C; }
+.atag-green  { background: #E1F5EE; color: #085041; }
+.atag-amber  { background: #FAEEDA; color: #633806; }
+.atag-coral  { background: #FAECE7; color: #712B13; }
+.atag-purple { background: #EEEDFE; color: #3C3489; }
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 900px) {
+  .hero-kpis { grid-template-columns: repeat(2, 1fr); }
+  .market-grid { grid-template-columns: repeat(2, 1fr); }
+  .problems-grid { grid-template-columns: 1fr 1fr; }
+  .value-grid { grid-template-columns: 1fr; }
+  .value-card.featured { grid-column: 1; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .cabinet-kpis { grid-template-columns: repeat(2, 1fr); }
+  .trend-item { grid-template-columns: 1fr; gap: 8px; }
+  .trend-badge { align-self: flex-start; }
+}
+@media (max-width: 600px) {
+  nav .nav-links { display: none; }
+  .hero-kpis { grid-template-columns: 1fr 1fr; }
+  .market-grid { grid-template-columns: 1fr; }
+  .problems-grid { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  .market-trend-row { grid-template-columns: 1fr; }
+  .cabinet-kpis { grid-template-columns: 1fr 1fr; }
+  section { padding: 64px 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FscXVlXzIiIGRhdGEtbmFtZT0iQ2FscXVlIDIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDY0MCAxNDkuMDciPgogIDxkZWZzPgogICAgPHN0eWxlPgogICAgICAuY2xzLTEgewogICAgICAgIGZpbGw6ICNmZjQ1NDU7CiAgICAgICAgc3Ryb2tlLXdpZHRoOiAwcHg7CiAgICAgIH0KICAgIDwvc3R5bGU+CiAgPC9kZWZzPgogIDxnIGlkPSJMb2dvIj4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTI5MS45NSw3OS43OXYtOS45NGgtLjAyVjYuMmMtOCwuMi04MS4yOCw5LjM0LTE0NS45NCw1Ny4yN1YwYy02LjA3LDguNjMtMTMuNDEsMTcuNTMtMjIuMzQsMjYuMTVDODAuNDYsNjcuOCwyNi44Nyw3Ny4yNCwwLDc5LjgydjY5LjI0YzgtLjIsODEuMjgtMTUuNTQsMTQ1Ljk0LTYzLjQ3djYzLjQ3czEzLjkzLTEyLjA3LDE4LjUzLTE2LjE2YzMxLjUxLTI4LjAxLDY4LjkyLTQzLjE2LDk1LjI2LTUwLjc2djY2LjkyaDcwLjI0di02OS4yNmMtMTIuNjcsMC0yNS4zMywwLTM4LjAxLS4wMmgtLjAyWk00NzkuNDgsOTQuNjZjLjk1LDQuMzksMS40NCw5LjQ2LDEuNDQsMTUuMjJ2MzUuMzloLTE4Ljgydi0zMy4wNGMwLTQuNzEtLjQtOC42My0xLjE4LTExLjgyLS43OC0zLjE4LTIuMDEtNS41NS0zLjY1LTcuMTMtMS42Ni0xLjU2LTMuNzktMi4zNS02LjQtMi4zNS0yLjg3LDAtNS4zNS45OS03LjQ0LDIuOTQtMi4wOSwxLjk1LTMuNzQsNC42NC00Ljk2LDguMDMtMS4yMSwzLjM5LTEuODcsNy4yNy0xLjk2LDExLjYzdjMxLjc0aC0xOC40MXYtMzIuNTJjMC00Ljg4LS40My04LjkxLTEuMzEtMTIuMDctLjg2LTMuMTgtMi4xMy01LjU5LTMuNzktNy4yNS0xLjY2LTEuNjYtMy43NC0yLjQ3LTYuMjYtMi40Ny0yLjk2LDAtNS40OC45OS03LjU4LDIuOTQtMi4wOSwxLjk1LTMuNyw0LjY5LTQuODMsOC4xNy0xLjE0LDMuNDgtMS43NSw3LjM3LTEuODMsMTEuNjN2MzEuNjFoLTE4Ljg0di02OC41OWgxNS4wMnYyMC41aDIuNDhjMS4yMS01LjA1LDIuODItOS4yLDQuODMtMTIuNDcsMi4wMS0zLjI3LDQuNDMtNS43Myw3LjI1LTcuMzcsMi44Mi0xLjY2LDYuMTYtMi40NywxMC0yLjQ3LDQuMDgsMCw3LjQ5LjkyLDEwLjE5LDIuNzUsMi43LDEuODMsNC43OSw0LjM4LDYuMjYsNy42NSwxLjQ5LDMuMjcsMi40NCw3LjI1LDIuODcsMTEuOTVoMi4wOWMxLjMyLTUuMTQsMy4wNi05LjM2LDUuMy0xMi42NiwyLjIxLTMuMyw0Ljg4LTUuNzQsNy45Ny03LjMyLDMuMS0xLjU2LDYuNTEtMi4zNSwxMC4yNi0yLjM1czcuMDIuNzQsOS44NiwyLjIxYzIuODIsMS40OSw1LjIxLDMuNjgsNy4xMyw2LjU5LDEuOTIsMi45MiwzLjM2LDYuNTcsNC4zMSwxMC45N2wuMDItLjAyWk01NTcuOSwxMzYuMTNjLjIyLDMuMTguNDUsNi4zMy43Myw5LjQ2aC0xNi41OWMtLjM0LTIuMTgtLjY3LTQuNjctLjk5LTcuNTEtLjMxLTIuODItLjU0LTUuNjktLjczLTguNTZoLTIuMzVjLTEuMjEsMy4zLTIuOTYsNi4zMS01LjIyLDkuMDEtMi4yNywyLjctNS4wNCw0Ljg2LTguMjksNi40Ny0zLjI3LDEuNjEtNi45OSwyLjQyLTExLjE2LDIuNDItMy44NCwwLTcuMjMtLjc2LTEwLjE5LTIuMjgtMi45Ni0xLjUyLTUuMjgtMy43Mi02LjkyLTYuNTktMS42Ni0yLjg3LTIuNDctNi40NS0yLjQ3LTEwLjcxLDAtMy43NC43My02Ljg5LDIuMTYtOS40MSwxLjQ0LTIuNTMsMy41NS00LjU3LDYuMzMtNi4xNCwyLjc5LTEuNTYsNi4yMy0yLjg3LDEwLjMxLTMuOTEsNC4wOC0xLjA0LDguNzUtMS45NSwxMy45OC0yLjc1LDIuNzgtLjQzLDUuMDctLjg1LDYuODUtMS4yNSwxLjc4LS40LDMuMTEtMS4wNCwzLjk4LTEuOTUuODYtLjkyLDEuMzEtMi4yNSwxLjMxLTMuOTgsMC0yLjQ0LS44Ni00LjUzLTIuNjEtNi4yOC0xLjc1LTEuNzUtNC40OC0yLjYxLTguMjMtMi42MS0yLjUyLDAtNC44Ni40My02Ljk5LDEuMzEtMi4xMy44Ny0zLjk2LDIuMTgtNS40OCwzLjkxLTEuNTIsMS43NS0yLjYzLDMuOTYtMy4zNCw2LjY2bC0xNi41OS01LjA5YzEuMDQtMy41NiwyLjU0LTYuNjYsNC41LTkuMjcsMS45Ni0yLjYxLDQuMzMtNC44MSw3LjEzLTYuNTksMi43OC0xLjc4LDUuOTctMy4xMSw5LjUzLTMuOTgsMy41Ni0uODcsNy40NC0xLjMxLDExLjYyLTEuMzEsNi43MSwwLDEyLjE2LDEuMDcsMTYuNCwzLjIsNC4yMiwyLjEzLDcuMzcsNS40NSw5LjQ2LDkuOTMsMi4wOSw0LjQ4LDMuMTMsMTAuMjYsMy4xMywxNy4zMnYxMS43NWMwLDMuMDQuMDcsNi4xNC4xOSw5LjI3LjEyLDMuMTMuMjksNi4zLjUyLDkuNDZoLjAyWk01MzkuMDIsMTIwLjY0bC0uMjEtOC42MmMtLjguMzYtMS42NC42OS0yLjU0Ljk5LTIuMDkuNjYtNC4yNSwxLjE2LTYuNDcsMS41MS0yLjIyLjM1LTQuNDMuNzQtNi41OSwxLjE4LTIuMTguNDMtNC4xMiwxLTUuODEsMS43cy0zLjA0LDEuNjMtNC4wNSwyLjgyYy0xLDEuMTgtMS41MSwyLjgtMS41MSw0LjksMCwyLjcuODcsNC44MywyLjYxLDYuNCwxLjc1LDEuNTYsNC4wMSwyLjM1LDYuNzgsMi4zNSwxLjY2LDAsMy4zNC0uMjksNS4wMy0uOTIsMS43LS42MSwzLjM2LTEuNDUsNC45Ni0yLjU0LDEuNjEtMS4wOSwzLjEtMi40Niw0LjQ1LTQuMTIsMS4zNS0xLjY2LDIuNDYtMy41MywzLjM0LTUuNjJ2LS4wMlpNNjQwLDUyLjE5djkzLjRoLTE1LjY3di0xOS44NGgtMi42MWMtLjk3LDQuODgtMi40NCw4LjkzLTQuNDQsMTIuMTQtMi4wMSwzLjIyLTQuNTUsNS42Mi03LjY1LDcuMTgtMy4xLDEuNTYtNi42OCwyLjM1LTEwLjc4LDIuMzUtNS43NCwwLTEwLjc4LTEuNDktMTUuMDgtNC40NS00LjMxLTIuOTYtNy42NS03LjEzLTEwLTEyLjU0LTIuMzUtNS40LTMuNTMtMTEuOC0zLjUzLTE5LjIsMC02Ljk1LDEuMDQtMTMuMTUsMy4xMy0xOC41NCwyLjA5LTUuNCw1LjE3LTkuNjIsOS4yNy0xMi42Niw0LjA4LTMuMDQsOS4xOS00LjU3LDE1LjI5LTQuNTcsNC40NCwwLDguMTguODMsMTEuMjMsMi40NywzLjA0LDEuNjYsNS41NSw0LjA4LDcuNTEsNy4yNSwxLjk3LDMuMTgsMy41MSw2Ljk5LDQuNjQsMTEuNDNoMy4wMWMtLjYtMi43OS0xLjE2LTUuNS0xLjYyLTguMTctLjQ4LTIuNjUtLjg1LTUuMjEtMS4xMS03LjY1LS4yNi0yLjQ0LS40LTQuNTctLjQtNi40di0yMi4yMWgxOC44MlpNNjIxLjIsMTEwLjA3YzAtMS42Ni0uMjQtMy4zNy0uNzMtNS4xNi0uNDgtMS43OC0xLjE2LTMuNTUtMi4wMi01LjI5LS44Ni0xLjc1LTEuOTUtMy4yOS0zLjI3LTQuNjQtMS4zMS0xLjM1LTIuODItMi40Mi00LjU3LTMuMi0xLjc1LS43OC0zLjY1LTEuMTgtNS43NC0xLjE4LTMuMTMsMC01LjguODctNy45NywyLjYxLTIuMTgsMS43NS0zLjg4LDQuMTUtNS4xLDcuMjUtMS4yMSwzLjEtMS44Myw2LjY4LTEuODMsMTAuNzhzLjYyLDcuODQsMS44OCwxMC45N2MxLjI2LDMuMTMsMy4wMyw1LjU1LDUuMyw3LjI1LDIuMjcsMS43LDQuOTEsMi41NCw3Ljk3LDIuNTQsMi44NywwLDUuMzEtLjYxLDcuMzItMS44MiwyLjAxLTEuMjEsMy42NS0yLjgyLDQuOTYtNC43NywxLjMxLTEuOTUsMi4yNy00LjA4LDIuODctNi40LjYxLTIuMy45Mi00LjQ2LjkyLTYuNDd2LTIuNDdoLjAyWiIvPgogIDwvZz4KPC9zdmc+" alt="MAD logo" style="height:36px;width:auto;filter:brightness(0) invert(1)"
+  <ul class="nav-links">
+    <li><a href="#marche">Marché</a></li>
+    <li><a href="#problemes">Problèmes</a></li>
+    <li><a href="#tendances">Tendances</a></li>
+    <li><a href="#valeur">Pourquoi MAD</a></li>
+    <li><a href="#cabinet">Le cabinet</a></li>
+    <li><a href="#contact" class="nav-cta">Prendre RDV</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">
+      <div class="dot"></div>
+      <span>MAD × Fintech — 2026</span>
+    </div>
+    <h1>Les <em>meilleurs profils</em><br>fintech ne candidatent<br>jamais.</h1>
+    <p class="hero-sub">On les trouve pour vous. Cabinet de chasse spécialisé tech, avec une expertise pointue sur l'écosystème fintech français : startup, scale-up, cabinet de conseil.</p>
+    <div class="hero-cta-row">
+      <a href="#contact" class="btn-primary">Parler de mon recrutement</a>
+      <a href="#valeur" class="btn-ghost">Pourquoi MAD ? →</a>
+    </div>
+    <div class="hero-kpis">
+      <div class="hero-kpi">
+        <div class="hero-kpi-val">+1<span>500</span></div>
+        <div class="hero-kpi-label">Recrutements réalisés</div>
+      </div>
+      <div class="hero-kpi">
+        <div class="hero-kpi-val">+25<span>K</span></div>
+        <div class="hero-kpi-label">Profils en base active</div>
+      </div>
+      <div class="hero-kpi">
+        <div class="hero-kpi-val">+50</div>
+        <div class="hero-kpi-label">Startups dans la communauté premium</div>
+      </div>
+      <div class="hero-kpi">
+        <div class="hero-kpi-val">800<span>K€</span></div>
+        <div class="hero-kpi-label">Investis dans des startups tech</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÉTAT DU MARCHÉ -->
+<section class="market" id="marche">
+  <div class="container">
+    <div class="section-eyebrow">État du marché</div>
+    <h2 class="section-title">Le recrutement fintech<br>en France en 2026</h2>
+    <p class="section-sub">La France est le premier écosystème fintech de l'UE. La croissance est là. Les talents, eux, sont rares.</p>
+
+    <div class="market-grid">
+      <div class="market-card">
+        <div class="market-num">1 200<span class="accent">+</span></div>
+        <div class="market-label">Fintechs actives en France</div>
+        <div class="market-desc">1er hub fintech de l'UE, devant l'Allemagne et les Pays-Bas. 14 licornes françaises dont certaines parmi les plus connues d'Europe.</div>
+      </div>
+      <div class="market-card">
+        <div class="market-num">50<span class="accent">K</span></div>
+        <div class="market-label">Emplois dans le secteur</div>
+        <div class="market-desc">Un marché de l'emploi en croissance de 36% sur les deux dernières années, mais en forte tension sur les profils rares.</div>
+      </div>
+      <div class="market-card">
+        <div class="market-num">39<span class="accent">j</span></div>
+        <div class="market-label">Durée moyenne d'un recrutement tech</div>
+        <div class="market-desc">8 entretiens en moyenne. Les process s'allongent — les candidats abandonnent. Les meilleurs sont recrutés avant la fin.</div>
+      </div>
+      <div class="market-card">
+        <div class="market-num">57<span class="accent">%</span></div>
+        <div class="market-label">Des Top 100 fintechs sont rentables</div>
+        <div class="market-desc">Si vous êtes en phase de consolidation ou post-acquisition, les besoins de recrutement s'accélèrent souvent plus vite que prévu.</div>
+      </div>
+      <div class="market-card">
+        <div class="market-num">94<span class="accent">%</span></div>
+        <div class="market-label">Utilisent l'IA en interne</div>
+        <div class="market-desc">Nouveaux profils hybrides : ML Engineers, AI Ops, Product Managers avec double compétence tech + finance.</div>
+      </div>
+      <div class="market-card">
+        <div class="market-num">23</div>
+        <div class="market-label">M&A au seul H1 2025</div>
+        <div class="market-desc">Quasi une transaction par semaine. Chaque rachat génère des besoins de recrutement urgents et non planifiés.</div>
+      </div>
+    </div>
+
+    <div class="actors-focus">
+      <div class="actors-focus-title">Principaux acteurs — par segment</div>
+      <div class="actors-grid">
+        <div class="actor-card">
+          <div class="actor-name">Qonto</div>
+          <div class="actor-seg">Néobanque B2B · PME / TPE</div>
+          <div class="actor-tags">
+            <span class="atag atag-blue">Licorne</span>
+            <span class="atag atag-green">+1 600 salariés</span>
+            <span class="atag atag-green">8 pays</span>
+            <span class="atag atag-amber">600K clients</span>
+          </div>
+        </div>
+        <div class="actor-card">
+          <div class="actor-name">Pennylane</div>
+          <div class="actor-seg">Gestion financière & compta</div>
+          <div class="actor-tags">
+            <span class="atag atag-purple">Licorne ~3,5 Md€</span>
+            <span class="atag atag-green">175M€ levés janv. 2026</span>
+            <span class="atag atag-amber">100M€ ARR</span>
+          </div>
+        </div>
+        <div class="actor-card">
+          <div class="actor-name">Alan</div>
+          <div class="actor-seg">Assurtech santé</div>
+          <div class="actor-tags">
+            <span class="atag atag-purple">Licorne ~5 Md€</span>
+            <span class="atag atag-green">+800 salariés</span>
+            <span class="atag atag-amber">785M€ ARR (+53%)</span>
+          </div>
+        </div>
+        <div class="actor-card">
+          <div class="actor-name">PayFit</div>
+          <div class="actor-seg">Paie & RH</div>
+          <div class="actor-tags">
+            <span class="atag atag-blue">Scale-up Next40</span>
+            <span class="atag atag-green">~800 salariés</span>
+            <span class="atag atag-coral">Europe</span>
+          </div>
+        </div>
+        <div class="actor-card">
+          <div class="actor-name">Spendesk</div>
+          <div class="actor-seg">Gestion des dépenses B2B</div>
+          <div class="actor-tags">
+            <span class="atag atag-blue">Next40</span>
+            <span class="atag atag-coral">Spend management</span>
+          </div>
+        </div>
+        <div class="actor-card">
+          <div class="actor-name">Alma</div>
+          <div class="actor-seg">BNPL / Paiement fractionné</div>
+          <div class="actor-tags">
+            <span class="atag atag-green">23 000+ marchands</span>
+            <span class="atag atag-amber">115M€ levés</span>
+            <span class="atag atag-coral">10 pays EU</span>
+          </div>
+        </div>
+        <div class="actor-card">
+          <div class="actor-name">Ledger</div>
+          <div class="actor-seg">Sécurité crypto / Web3</div>
+          <div class="actor-tags">
+            <span class="atag atag-purple">Licorne ~1,5 Md$</span>
+            <span class="atag atag-green">7M+ wallets vendus</span>
+          </div>
+        </div>
+        <div class="actor-card">
+          <div class="actor-name">Younited Credit</div>
+          <div class="actor-seg">Crédit instantané B2C</div>
+          <div class="actor-tags">
+            <span class="atag atag-blue">~2 Md€ GMV</span>
+            <span class="atag atag-coral">5 pays EU</span>
+            <span class="atag atag-amber">153M€ levés H1 2025</span>
+          </div>
+        </div>
+        <div class="actor-card">
+          <div class="actor-name">Swan / Treezor</div>
+          <div class="actor-seg">BaaS — Banking as a Service</div>
+          <div class="actor-tags">
+            <span class="atag atag-purple">Infrastructure fintech</span>
+            <span class="atag atag-green">Embedded finance</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLÈMES -->
+<section class="problems" id="problemes">
+  <div class="container">
+    <div class="section-eyebrow">Ce que vous vivez probablement</div>
+    <h2 class="section-title" style="color:var(--white)">6 problèmes de recrutement<br>spécifiques aux fintechs</h2>
+    <p class="section-sub">Ces problèmes ne touchent pas les scale-ups classiques. Ils sont propres à votre secteur.</p>
+
+    <div class="problems-grid">
+      <div class="problem-card">
+        <div class="problem-num">01 / PÉNURIE</div>
+        <div class="problem-title">Les meilleurs profils sont en poste et invisibles</div>
+        <div class="problem-body">80% des recrutements fintech se font sans que le candidat ait jamais postulé. Les bons ingénieurs paiements, PM banking ou responsables compliance ne sont pas sur LinkedIn Recruiter — ils sont en poste, et on les approche.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">02 / VOCABULAIRE</div>
+        <div class="problem-title">Les équipes RH internes ne parlent pas le langage fintech</div>
+        <div class="problem-body">DSP2, DORA, MiCA, KYC, ledger, embedded finance… Un recruteur généraliste ne fait pas la différence entre un profil qui connaît la réglementation et un qui l'a appliquée. Ce casting rate coûte des mois.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">03 / HYBRIDITÉ</div>
+        <div class="problem-title">Les profils hybrides n'existent pas dans les bases classiques</div>
+        <div class="problem-body">Un PM fintech, un ingénieur paiements ou un growth avec background banking ne se catégorisent pas eux-mêmes ainsi. On les identifie par le parcours, pas par l'intitulé de poste.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">04 / CONCURRENCE</div>
+        <div class="problem-title">Les licornes du secteur et vous vous battez pour le même pool</div>
+        <div class="problem-body">Le pool de talents fintech senior est étroit. Les licornes ont des équipes TA internalisées et des marques employeur solides. Arriver plus vite sur un candidat change tout.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">05 / TEMPS</div>
+        <div class="problem-title">Le CEO/COO n'a pas le temps de recruter</div>
+        <div class="problem-body">En phase de scale, chaque heure passée à trier des CV est une heure perdue sur le produit ou le business. Les process de recrutement s'étirent sur 39 jours en moyenne — c'est trop.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">06 / RÉGLEMENTATION</div>
+        <div class="problem-title">DORA et MiCA créent des besoins urgents non anticipés</div>
+        <div class="problem-body">La pression réglementaire force des recrutements compliance et risk non planifiés, avec une urgence forte et un marché en pénurie structurelle. Ces postes restent ouverts des mois en recrutement interne.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TENDANCES -->
+<section class="trends" id="tendances">
+  <div class="container">
+    <div class="section-eyebrow">Tendances 2026</div>
+    <h2 class="section-title">Ce qui redessine le marché<br>fintech en ce moment</h2>
+    <p class="section-sub">Réglementaire, technologique, RH — les signaux qui impactent vos recrutements dès maintenant.</p>
+
+    <div class="trends-list">
+      <div class="trend-item">
+        <div class="trend-year">En vigueur</div>
+        <div>
+          <div class="trend-content-title">DORA — Digital Operational Resilience Act</div>
+          <div class="trend-content-body">Entré en vigueur en janvier 2025, DORA vous impose des exigences strictes en matière de résilience opérationnelle, gestion des risques tiers et reporting d'incidents. Si ce n'est pas déjà fait, vous allez devoir recruter sur les profils Risk et IT Compliance avec compétence réglementaire spécifique.</div>
+        </div>
+        <span class="trend-badge badge-hot">Urgent</span>
+      </div>
+      <div class="trend-item">
+        <div class="trend-year">En cours</div>
+        <div>
+          <div class="trend-content-title">MiCA — Markets in Crypto-Assets Regulation</div>
+          <div class="trend-content-body">MiCA encadre désormais l'ensemble des actifs cryptographiques dans l'UE. Si vous avez une exposition crypto, vous devez structurer votre équipe Compliance MiCA — un profil rare qui se négocie avec une prime de +10 à 15% sur le marché.</div>
+        </div>
+        <span class="trend-badge badge-reg">Réglementation</span>
+      </div>
+      <div class="trend-item">
+        <div class="trend-year">Sept. 2026</div>
+        <div>
+          <div class="trend-content-title">Réforme de la facture électronique obligatoire</div>
+          <div class="trend-content-body">À partir du 1er septembre 2026, la facturation électronique devient obligatoire pour toutes les entreprises françaises. Si vous proposez des solutions de paiement, de comptabilité ou de gestion financière, vous allez devoir adapter vos produits et renforcer vos équipes produit, tech et conformité rapidement — la fenêtre de recrutement est maintenant, pas à la rentrée.</div>
+        </div>
+        <span class="trend-badge badge-new">À venir</span>
+      </div>
+      <div class="trend-item">
+        <div class="trend-year">2025-2026</div>
+        <div>
+          <div class="trend-content-title">IA comme levier d'efficacité opérationnelle</div>
+          <div class="trend-content-body">94% des fintechs utilisent désormais l'IA pour le développement IT interne. La logique passe de l'innovation produit à la productivité. Nouveaux profils stratégiques : AI Ops Lead, ML Engineer (fraud detection, scoring crédit), People Analytics Manager. Ces profils hybrides tech + métier finance sont quasi introuvables sur le marché classique.</div>
+        </div>
+        <span class="trend-badge badge-watch">Émergent</span>
+      </div>
+      <div class="trend-item">
+        <div class="trend-year">2025-2026</div>
+        <div>
+          <div class="trend-content-title">Consolidation & M&A — 1 opération par semaine</div>
+          <div class="trend-content-body">23 transactions M&A au seul H1 2025. Une acquisition, ça génère presque toujours des besoins RH immédiats et non anticipés : intégration des équipes, nouveaux postes à créer, doublons à gérer. Sans process recrutement en place, ces besoins s'éternisent.</div>
+        </div>
+        <span class="trend-badge badge-hot">Urgent</span>
+      </div>
+      <div class="trend-item">
+        <div class="trend-year">2026</div>
+        <div>
+          <div class="trend-content-title">Embedded finance — le produit devient la banque</div>
+          <div class="trend-content-body">Si vous intégrez directement du crédit, de l'assurance ou du paiement dans votre produit sans passer par une banque tierce, vous avez besoin de profils qui combinent expertise produit et connaissance réglementaire bancaire — une double compétence encore très rare sur le marché.</div>
+        </div>
+        <span class="trend-badge badge-watch">Émergent</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROPOSITION DE VALEUR MAD -->
+<section class="value" id="valeur">
+  <div class="container">
+    <div class="section-eyebrow">Pourquoi MAD</div>
+    <h2 class="section-title">Ce qu'on apporte<br>que les autres n'ont pas</h2>
+    <p class="section-sub">Pas un généraliste avec "fintech" en mot-clé. Un cabinet qui parle votre langue et connaît votre marché.</p>
+
+    <div class="value-grid">
+
+      <div class="value-card featured">
+        <div class="value-icon">🔍</div>
+        <div class="value-card-title">Accès au réseau passif — les 80% invisibles</div>
+        <div class="value-card-body">Les meilleurs profils fintech ne sont pas sur les jobboards. Ils sont en poste, sollicités directement, et ne répondent qu'aux approches ciblées venant d'un réseau en qui ils ont confiance. Notre base de +25 000 profils actifs, construite sur l'écosystème tech et fintech français, nous donne accès à ces candidats avant que la concurrence ne les approche.</div>
+        <div class="value-card-quote">"On ne vous envoie pas les CV qui traînent sur Welcome to the Jungle — on va chercher les gens qui ne savent même pas qu'ils sont en recherche."</div>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">⚡</div>
+        <div class="value-card-title">Time-to-hire drastiquement réduit</div>
+        <div class="value-card-body">Un cabinet généraliste repart de zéro à chaque mandat. Nous avons un vivier pré-qualifié sur les profils de votre secteur — vous avez une shortlist en jours, pas en semaines. Chaque semaine de poste vacant coûte en vélocité produit et en conformité.</div>
+        <div class="value-card-quote">"Le coût d'un poste clé vacant 3 mois est souvent supérieur à nos honoraires — c'est un calcul d'opportunité, pas un coût."</div>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">🧠</div>
+        <div class="value-card-title">On parle votre langue, pas celle du RH généraliste</div>
+        <div class="value-card-body">DORA, MiCA, DSP2, KYC, ledger, BaaS, embedded finance — on sait faire la différence entre un profil qui connaît la réglementation et un qui l'a appliquée. Zéro erreur de casting sur les profils techniques ou réglementaires.</div>
+        <div class="value-card-quote">"Un PM fintech ou un ingénieur paiements, ça ne se trouve pas en filtrant par intitulé de poste — il faut comprendre le parcours, pas le titre."</div>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">📡</div>
+        <div class="value-card-title">Vision en temps réel sur les mouvements du marché</div>
+        <div class="value-card-body">On voit le marché fintech bouger en temps réel : qui recrute, qui part, quels acteurs libèrent des talents post-M&A. Cette intelligence marché permet d'identifier des candidats avant que la concurrence ne les approche.</div>
+        <div class="value-card-quote">"Quand un acteur du secteur libère des talents, on est souvent les premiers informés."</div>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">🎯</div>
+        <div class="value-card-title">Acompte + solde au succès</div>
+        <div class="value-card-body">Un acompte pour lancer la mission, le solde à la signature du candidat. Vous ne voyez que des profils déjà filtrés et qualifiés — votre temps reste sur votre produit et votre business, pas sur des piles de CV à trier.</div>
+        <div class="value-card-quote">"Un engagement partagé dès le départ, et vous ne voyez que les profils qui ont déjà passé notre filtre."</div>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">🌐</div>
+        <div class="value-card-title">Un cabinet complet, pas juste un recruteur</div>
+        <div class="value-card-body">Recrutement, conseil RH, formation, mobilité internationale, investissement — on vous accompagne sur l'ensemble du cycle de vie talent, pas seulement sur la mise en relation initiale.</div>
+        <div class="value-card-quote">"On transforme chaque étape du recrutement en opportunité de croissance."</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LE CABINET -->
+<section class="cabinet" id="cabinet">
+  <div class="container">
+    <div class="section-eyebrow">Le cabinet</div>
+    <h2 class="section-title" style="color:var(--white)">MAD — bien plus qu'un<br>cabinet de recrutement tech</h2>
+    <p class="section-sub">On connecte les meilleurs talents aux entreprises qui construisent le futur. Avec une approche stratégique et un accompagnement à 360°.</p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-name"><span class="red">mad</span> Executive</div>
+        <div class="service-desc">Identification des talents clés du junior au C-level, avec des outils d'évaluation performants pour garantir des recrutements de qualité.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-name"><span class="red">mad</span> Advisory</div>
+        <div class="service-desc">Transformation des défis RH en solutions pratiques — stratégies sur-mesure pour maximiser la performance des équipes.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-name"><span class="red">mad</span> Academy</div>
+        <div class="service-desc">Formation des talents avec des programmes concrets, adaptés aux besoins du marché pour renforcer l'employabilité.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-name"><span class="red">mad</span> Mobility</div>
+        <div class="service-desc">Simplification de l'expatriation — accompagnement de chaque talent dans son intégration, de l'administratif à l'adaptation culturelle.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-name"><span class="red">mad</span> Connect</div>
+        <div class="service-desc">Accès à un réseau exclusif de talents et d'entreprises — des opportunités professionnelles par des mises en relation ciblées.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-name"><span class="red">mad</span> Invest</div>
+        <div class="service-desc">Soutien aux startups en les connectant à des talents et investisseurs — 800K€ déjà investis au sein de l'écosystème.</div>
+      </div>
+    </div>
+
+    <div class="cabinet-kpis">
+      <div class="ckpi">
+        <div class="ckpi-val">+1<span class="red">500</span></div>
+        <div class="ckpi-label">Recrutements réalisés</div>
+      </div>
+      <div class="ckpi">
+        <div class="ckpi-val">+25<span class="red">K</span></div>
+        <div class="ckpi-label">Profils en pipeline actif</div>
+      </div>
+      <div class="ckpi">
+        <div class="ckpi-val">+50</div>
+        <div class="ckpi-label">Startups dans la communauté premium</div>
+      </div>
+      <div class="ckpi">
+        <div class="ckpi-val">800<span class="red">K€</span></div>
+        <div class="ckpi-label">Investis dans des startups</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <h2>Votre prochain recrutement fintech<br>commence ici.</h2>
+    <p>20 minutes pour comprendre vos besoins. On s'occupe du reste.</p>
+    <a href="https://www.groupmad.com/contactez-nous" target="_blank" class="btn-white">Prendre rendez-vous →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FscXVlXzIiIGRhdGEtbmFtZT0iQ2FscXVlIDIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDY0MCAxNDkuMDciPgogIDxkZWZzPgogICAgPHN0eWxlPgogICAgICAuY2xzLTEgewogICAgICAgIGZpbGw6ICNmZjQ1NDU7CiAgICAgICAgc3Ryb2tlLXdpZHRoOiAwcHg7CiAgICAgIH0KICAgIDwvc3R5bGU+CiAgPC9kZWZzPgogIDxnIGlkPSJMb2dvIj4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTI5MS45NSw3OS43OXYtOS45NGgtLjAyVjYuMmMtOCwuMi04MS4yOCw5LjM0LTE0NS45NCw1Ny4yN1YwYy02LjA3LDguNjMtMTMuNDEsMTcuNTMtMjIuMzQsMjYuMTVDODAuNDYsNjcuOCwyNi44Nyw3Ny4yNCwwLDc5LjgydjY5LjI0YzgtLjIsODEuMjgtMTUuNTQsMTQ1Ljk0LTYzLjQ3djYzLjQ3czEzLjkzLTEyLjA3LDE4LjUzLTE2LjE2YzMxLjUxLTI4LjAxLDY4LjkyLTQzLjE2LDk1LjI2LTUwLjc2djY2LjkyaDcwLjI0di02OS4yNmMtMTIuNjcsMC0yNS4zMywwLTM4LjAxLS4wMmgtLjAyWk00NzkuNDgsOTQuNjZjLjk1LDQuMzksMS40NCw5LjQ2LDEuNDQsMTUuMjJ2MzUuMzloLTE4Ljgydi0zMy4wNGMwLTQuNzEtLjQtOC42My0xLjE4LTExLjgyLS43OC0zLjE4LTIuMDEtNS41NS0zLjY1LTcuMTMtMS42Ni0xLjU2LTMuNzktMi4zNS02LjQtMi4zNS0yLjg3LDAtNS4zNS45OS03LjQ0LDIuOTQtMi4wOSwxLjk1LTMuNzQsNC42NC00Ljk2LDguMDMtMS4yMSwzLjM5LTEuODcsNy4yNy0xLjk2LDExLjYzdjMxLjc0aC0xOC40MXYtMzIuNTJjMC00Ljg4LS40My04LjkxLTEuMzEtMTIuMDctLjg2LTMuMTgtMi4xMy01LjU5LTMuNzktNy4yNS0xLjY2LTEuNjYtMy43NC0yLjQ3LTYuMjYtMi40Ny0yLjk2LDAtNS40OC45OS03LjU4LDIuOTQtMi4wOSwxLjk1LTMuNyw0LjY5LTQuODMsOC4xNy0xLjE0LDMuNDgtMS43NSw3LjM3LTEuODMsMTEuNjN2MzEuNjFoLTE4Ljg0di02OC41OWgxNS4wMnYyMC41aDIuNDhjMS4yMS01LjA1LDIuODItOS4yLDQuODMtMTIuNDcsMi4wMS0zLjI3LDQuNDMtNS43Myw3LjI1LTcuMzcsMi44Mi0xLjY2LDYuMTYtMi40NywxMC0yLjQ3LDQuMDgsMCw3LjQ5LjkyLDEwLjE5LDIuNzUsMi43LDEuODMsNC43OSw0LjM4LDYuMjYsNy42NSwxLjQ5LDMuMjcsMi40NCw3LjI1LDIuODcsMTEuOTVoMi4wOWMxLjMyLTUuMTQsMy4wNi05LjM2LDUuMy0xMi42NiwyLjIxLTMuMyw0Ljg4LTUuNzQsNy45Ny03LjMyLDMuMS0xLjU2LDYuNTEtMi4zNSwxMC4yNi0yLjM1czcuMDIuNzQsOS44NiwyLjIxYzIuODIsMS40OSw1LjIxLDMuNjgsNy4xMyw2LjU5LDEuOTIsMi45MiwzLjM2LDYuNTcsNC4zMSwxMC45N2wuMDItLjAyWk01NTcuOSwxMzYuMTNjLjIyLDMuMTguNDUsNi4zMy43Myw5LjQ2aC0xNi41OWMtLjM0LTIuMTgtLjY3LTQuNjctLjk5LTcuNTEtLjMxLTIuODItLjU0LTUuNjktLjczLTguNTZoLTIuMzVjLTEuMjEsMy4zLTIuOTYsNi4zMS01LjIyLDkuMDEtMi4yNywyLjctNS4wNCw0Ljg2LTguMjksNi40Ny0zLjI3LDEuNjEtNi45OSwyLjQyLTExLjE2LDIuNDItMy44NCwwLTcuMjMtLjc2LTEwLjE5LTIuMjgtMi45Ni0xLjUyLTUuMjgtMy43Mi02LjkyLTYuNTktMS42Ni0yLjg3LTIuNDctNi40NS0yLjQ3LTEwLjcxLDAtMy43NC43My02Ljg5LDIuMTYtOS40MSwxLjQ0LTIuNTMsMy41NS00LjU3LDYuMzMtNi4xNCwyLjc5LTEuNTYsNi4yMy0yLjg3LDEwLjMxLTMuOTEsNC4wOC0xLjA0LDguNzUtMS45NSwxMy45OC0yLjc1LDIuNzgtLjQzLDUuMDctLjg1LDYuODUtMS4yNSwxLjc4LS40LDMuMTEtMS4wNCwzLjk4LTEuOTUuODYtLjkyLDEuMzEtMi4yNSwxLjMxLTMuOTgsMC0yLjQ0LS44Ni00LjUzLTIuNjEtNi4yOC0xLjc1LTEuNzUtNC40OC0yLjYxLTguMjMtMi42MS0yLjUyLDAtNC44Ni40My02Ljk5LDEuMzEtMi4xMy44Ny0zLjk2LDIuMTgtNS40OCwzLjkxLTEuNTIsMS43NS0yLjYzLDMuOTYtMy4zNCw2LjY2bC0xNi41OS01LjA5YzEuMDQtMy41NiwyLjU0LTYuNjYsNC41LTkuMjcsMS45Ni0yLjYxLDQuMzMtNC44MSw3LjEzLTYuNTksMi43OC0xLjc4LDUuOTctMy4xMSw5LjUzLTMuOTgsMy41Ni0uODcsNy40NC0xLjMxLDExLjYyLTEuMzEsNi43MSwwLDEyLjE2LDEuMDcsMTYuNCwzLjIsNC4yMiwyLjEzLDcuMzcsNS40NSw5LjQ2LDkuOTMsMi4wOSw0LjQ4LDMuMTMsMTAuMjYsMy4xMywxNy4zMnYxMS43NWMwLDMuMDQuMDcsNi4xNC4xOSw5LjI3LjEyLDMuMTMuMjksNi4zLjUyLDkuNDZoLjAyWk01MzkuMDIsMTIwLjY0bC0uMjEtOC42MmMtLjguMzYtMS42NC42OS0yLjU0Ljk5LTIuMDkuNjYtNC4yNSwxLjE2LTYuNDcsMS41MS0yLjIyLjM1LTQuNDMuNzQtNi41OSwxLjE4LTIuMTguNDMtNC4xMiwxLTUuODEsMS43cy0zLjA0LDEuNjMtNC4wNSwyLjgyYy0xLDEuMTgtMS41MSwyLjgtMS41MSw0LjksMCwyLjcuODcsNC44MywyLjYxLDYuNCwxLjc1LDEuNTYsNC4wMSwyLjM1LDYuNzgsMi4zNSwxLjY2LDAsMy4zNC0uMjksNS4wMy0uOTIsMS43LS42MSwzLjM2LTEuNDUsNC45Ni0yLjU0LDEuNjEtMS4wOSwzLjEtMi40Niw0LjQ1LTQuMTIsMS4zNS0xLjY2LDIuNDYtMy41MywzLjM0LTUuNjJ2LS4wMlpNNjQwLDUyLjE5djkzLjRoLTE1LjY3di0xOS44NGgtMi42MWMtLjk3LDQuODgtMi40NCw4LjkzLTQuNDQsMTIuMTQtMi4wMSwzLjIyLTQuNTUsNS42Mi03LjY1LDcuMTgtMy4xLDEuNTYtNi42OCwyLjM1LTEwLjc4LDIuMzUtNS43NCwwLTEwLjc4LTEuNDktMTUuMDgtNC40NS00LjMxLTIuOTYtNy42NS03LjEzLTEwLTEyLjU0LTIuMzUtNS40LTMuNTMtMTEuOC0zLjUzLTE5LjIsMC02Ljk1LDEuMDQtMTMuMTUsMy4xMy0xOC41NCwyLjA5LTUuNCw1LjE3LTkuNjIsOS4yNy0xMi42Niw0LjA4LTMuMDQsOS4xOS00LjU3LDE1LjI5LTQuNTcsNC40NCwwLDguMTguODMsMTEuMjMsMi40NywzLjA0LDEuNjYsNS41NSw0LjA4LDcuNTEsNy4yNSwxLjk3LDMuMTgsMy41MSw2Ljk5LDQuNjQsMTEuNDNoMy4wMWMtLjYtMi43OS0xLjE2LTUuNS0xLjYyLTguMTctLjQ4LTIuNjUtLjg1LTUuMjEtMS4xMS03LjY1LS4yNi0yLjQ0LS40LTQuNTctLjQtNi40di0yMi4yMWgxOC44MlpNNjIxLjIsMTEwLjA3YzAtMS42Ni0uMjQtMy4zNy0uNzMtNS4xNi0uNDgtMS43OC0xLjE2LTMuNTUtMi4wMi01LjI5LS44Ni0xLjc1LTEuOTUtMy4yOS0zLjI3LTQuNjQtMS4zMS0xLjM1LTIuODItMi40Mi00LjU3LTMuMi0xLjc1LS43OC0zLjY1LTEuMTgtNS43NC0xLjE4LTMuMTMsMC01LjguODctNy45NywyLjYxLTIuMTgsMS43NS0zLjg4LDQuMTUtNS4xLDcuMjUtMS4yMSwzLjEtMS44Myw2LjY4LTEuODMsMTAuNzhzLjYyLDcuODQsMS44OCwxMC45N2MxLjI2LDMuMTMsMy4wMyw1LjU1LDUuMyw3LjI1LDIuMjcsMS43LDQuOTEsMi41NCw3Ljk3LDIuNTQsMi44NywwLDUuMzEtLjYxLDcuMzItMS44MiwyLjAxLTEuMjEsMy42NS0yLjgyLDQuOTYtNC43NywxLjMxLTEuOTUsMi4yNy00LjA4LDIuODctNi40LjYxLTIuMy45Mi00LjQ2LjkyLTYuNDd2LTIuNDdoLjAyWiIvPgogIDwvZz4KPC9zdmc+" alt="MAD logo" style="height:28px;width:auto;filter:brightness(0) invert(1)"
+  <div class="footer-copy">231 rue Saint-Honoré, 75001 Paris · groupmad.com</div>
+</footer>
+
+</body>
+</html>
